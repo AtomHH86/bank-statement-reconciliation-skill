@@ -1,0 +1,17 @@
+# Python / System compiled & temp files
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+
+# Temporary Excel and eval artifacts
+*.xlsx
+!assets/*.xlsx
+!references/*.xlsx
+*.tmp
+*.log
+
+# Environment & local config
+.env
+.venv/
+venv/

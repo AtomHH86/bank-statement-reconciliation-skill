@@ -1,0 +1,53 @@
+{
+  "document_info": {
+    "pdf_filename": "农业银行流水_黄金测试用例3.pdf",
+    "page_number": 3,
+    "image_filename": "golden_page_3.png",
+    "page_start_date": "20210320"
+  },
+  "rows": [
+    {
+      "row_id": "P03-R01",
+      "row_index_in_page": 1,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210320",
+        "摘要": "正常结转",
+        "日志号": "3000001",
+        "交易金额": "0.00",
+        "余额": "500000.00",
+        "交易对手账号": "6228480400001111",
+        "对方名称": "期初款项",
+        "渠道": "系统"
+      },
+      "bounding_boxes": {
+        "余额": [100, 100, 200, 130]
+      },
+      "confidence_status": {
+        "overall_status": "confirmed"
+      }
+    },
+    {
+      "row_id": "P03-R02",
+      "row_index_in_page": 2,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210325",
+        "摘要": "断层发生额",
+        "日志号": "3000002",
+        "交易金额": "-1000.00",
+        "余额": "498947.62",
+        "交易对手账号": "6222020400002222",
+        "对方名称": "跨页中间疑漏打印",
+        "渠道": "网银"
+      },
+      "bounding_boxes": {
+        "交易金额": [100, 200, 200, 230],
+        "余额": [250, 200, 350, 230]
+      },
+      "confidence_status": {
+        "overall_status": "needs_review"
+      }
+    }
+  ]
+}

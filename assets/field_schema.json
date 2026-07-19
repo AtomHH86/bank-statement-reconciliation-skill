@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BankStatementExtractionFinal",
+  "description": "银行流水明细提取与核对终极标准 JSON 契约",
+  "type": "object",
+  "required": ["document_info", "rows"],
+  "properties": {
+    "document_info": {
+      "type": "object",
+      "required": ["pdf_filename", "page_number", "image_filename"],
+      "properties": {
+        "pdf_filename": { "type": "string", "example": "农业银行流水1.pdf" },
+        "page_number": { "type": "integer", "example": 5 },
+        "image_filename": { "type": "string", "example": "pdf1_page0005.png" },
+        "page_start_date": { "type": "string", "example": "20210315" }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["row_id", "row_index_in_page", "fields", "confidence_status"],
+        "properties": {
+          "row_id": { "type": "string", "example": "PDF1-P05-R12" },
+          "row_index_in_page": { "type": "integer", "example": 12 },
+          "is_transition_row": { "type": "boolean", "default": false },
+          "fields": {
+            "type": "object",
+            "required": ["日期", "摘要", "交易金额", "余额"],
+            "properties": {
+              "日期": { "type": "string", "example": "20210315" },
+              "摘要": { "type": "string", "example": "转取" },
+              "日志号": { "type": "string", "example": "503244893" },
+              "交易金额": { "type": "string", "example": "-15.00" },
+              "余额": { "type": "string", "example": "125747.62" },
+              "交易对手账号": { "type": "string", "example": "10551301940050310" },
+              "对方名称": { "type": "string", "example": "银行扣收卡手续费" },
+              "渠道": { "type": "string", "example": "柜面" }
+            }
+          },
+          "bounding_boxes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "[x0, y0, x1, y1] 物理坐标或归一化坐标"
+            }
+          },
+          "confidence_status": {
+            "type": "object",
+            "required": ["overall_status"],
+            "properties": {
+              "overall_status": {
+                "type": "string",
+                "enum": ["confirmed", "corrected_by_recheck", "needs_review"]
+              },
+              "field_status": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": ["confirmed", "corrected_by_recheck", "needs_review"]
+                }
+              }
+            }
+          },
+          "correction_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": { "type": "string" },
+                "original_text": { "type": "string" },
+                "corrected_text": { "type": "string" },
+                "correction_type": { "type": "string" },
+                "reason": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

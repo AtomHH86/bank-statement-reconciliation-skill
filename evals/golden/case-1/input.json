@@ -1,0 +1,76 @@
+{
+  "document_info": {
+    "pdf_filename": "农业银行流水_黄金测试用例1.pdf",
+    "page_number": 1,
+    "image_filename": "golden_page_1.png",
+    "page_start_date": "20210301"
+  },
+  "rows": [
+    {
+      "row_id": "P01-R01",
+      "row_index_in_page": 1,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210301",
+        "摘要": "期初余额转入",
+        "日志号": "1000001",
+        "交易金额": "0.00",
+        "余额": "100000.00",
+        "交易对手账号": "6228480412345678",
+        "对方名称": "本人卡账户转入",
+        "渠道": "网银"
+      },
+      "bounding_boxes": {
+        "交易金额": [100, 200, 150, 230],
+        "余额": [160, 200, 220, 230]
+      },
+      "confidence_status": {
+        "overall_status": "confirmed"
+      }
+    },
+    {
+      "row_id": "P01-R02",
+      "row_index_in_page": 2,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210302",
+        "摘要": "转账支出",
+        "日志号": "1000002",
+        "交易金额": "-5000.00",
+        "余额": "95000.00",
+        "交易对手账号": "6222020487654321",
+        "对方名称": "张三(工程预付款)",
+        "渠道": "掌银"
+      },
+      "bounding_boxes": {
+        "交易金额": [100, 250, 150, 280],
+        "余额": [160, 250, 220, 280]
+      },
+      "confidence_status": {
+        "overall_status": "confirmed"
+      }
+    },
+    {
+      "row_id": "P01-R03",
+      "row_index_in_page": 3,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210303",
+        "摘要": "货款入账",
+        "日志号": "1000003",
+        "交易金额": "12500.50",
+        "余额": "107500.50",
+        "交易对手账号": "3500188888888888",
+        "对方名称": "某科技实业有限公司",
+        "渠道": "跨行快汇"
+      },
+      "bounding_boxes": {
+        "交易金额": [100, 300, 150, 330],
+        "余额": [160, 300, 220, 330]
+      },
+      "confidence_status": {
+        "overall_status": "confirmed"
+      }
+    }
+  ]
+}

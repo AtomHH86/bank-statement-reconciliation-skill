@@ -1,0 +1,67 @@
+{
+  "document_info": {
+    "pdf_filename": "农业银行流水_黄金测试用例2.pdf",
+    "page_number": 2,
+    "image_filename": "golden_page_2.png",
+    "page_start_date": "20210310"
+  },
+  "rows": [
+    {
+      "row_id": "P02-R01",
+      "row_index_in_page": 1,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210310",
+        "摘要": "承前页余额",
+        "日志号": "2000001",
+        "交易金额": "0.00",
+        "余额": "125762.62",
+        "交易对手账号": "",
+        "对方名称": "",
+        "渠道": ""
+      },
+      "bounding_boxes": {
+        "交易金额": [100, 100, 150, 130],
+        "余额": [160, 100, 220, 130]
+      },
+      "confidence_status": {
+        "overall_status": "confirmed"
+      }
+    },
+    {
+      "row_id": "P02-R02",
+      "row_index_in_page": 2,
+      "is_transition_row": false,
+      "fields": {
+        "日期": "20210311",
+        "摘要": "跨行扣费",
+        "日志号": "2000002",
+        "交易金额": "-15.00",
+        "余额": "125747.62",
+        "交易对手账号": "恨10551301940050310",
+        "对方名称": "银行扣收卡手续费",
+        "渠道": "柜面"
+      },
+      "bounding_boxes": {
+        "交易金额": [450, 1280, 560, 1315],
+        "余额": [680, 1280, 795, 1315]
+      },
+      "confidence_status": {
+        "overall_status": "corrected_by_recheck",
+        "field_status": {
+          "交易金额": "corrected_by_recheck",
+          "余额": "confirmed"
+        }
+      },
+      "correction_history": [
+        {
+          "field": "交易金额",
+          "original_text": "-415.00",
+          "corrected_text": "-15.00",
+          "correction_type": "ocr_recognition_error_fixed",
+          "reason": "借贷校验发差额，按 bbox 审视红色业务公章原图，确认原 OCR 把 -15.00 读成 -415.00。已准确纠正回字面值 -15.00 并配平。"
+        }
+      ]
+    }
+  ]
+}
